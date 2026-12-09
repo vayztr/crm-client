@@ -3,9 +3,12 @@ package crmclient
 
 import (
 	"net/http"
+	"time"
 )
 
 var defaultBaseURL = "https://apicrm.vatansoft.net"
+
+const defaultTimeout = 15 * time.Second
 
 type Client struct {
 	BaseURL    string
@@ -17,7 +20,7 @@ type Client struct {
 func New(projectKey string) *Client {
 	return &Client{
 		ProjectKey: projectKey,
-		httpClient: &http.Client{},
+		httpClient: &http.Client{Timeout: defaultTimeout},
 		BaseURL:    defaultBaseURL,
 	}
 }

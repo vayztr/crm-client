@@ -23,6 +23,9 @@ type CustomerPayload struct {
 	AgentID       uint           `json:"agent_id"`
 	AgentCode     string         `json:"agent_code"`
 	CampaignCode  string         `json:"campaign_code"`
+	Address       string         `json:"address,omitempty"`
+	IsCompany     *bool          `json:"is_company,omitempty"`
+	IsActive      *bool          `json:"is_active,omitempty"` // nil: the CRM leaves the customer's active state as it is
 }
 
 type CustomerDeletePayload struct {
