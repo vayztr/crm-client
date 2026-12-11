@@ -193,6 +193,7 @@ func TestNonIdempotentCallsAreNotRetried(t *testing.T) {
 	fastRetry(t)
 	calls := map[string]func(c *Client) error{
 		"SendTransaction":  func(c *Client) error { return c.SendTransaction(TransactionPayload{CustomerID: "42", Amount: 10}, "") },
+		"CreateHistory":    func(c *Client) error { return c.CreateHistory(HistoryPayload{CustomerID: "42", Note: "n"}, "") },
 		"CreateTicket":     func(c *Client) error { return c.CreateTicket(TicketPayload{CustomerIDInProject: "42"}, "") },
 		"UpsertSenderName": func(c *Client) error { return c.UpsertSenderName(SenderNamePayload{SenderName: "OKUL"}, "") },
 		"UpsertSmsCancel":  func(c *Client) error { return c.UpsertSmsCancel(SmsCancelPayload{CustomerID: "42"}, "") },

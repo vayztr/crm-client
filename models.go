@@ -43,6 +43,47 @@ type TransactionPayload struct {
 	Currency               string                 `json:"currency,omitempty"`
 	IsRefund               *bool                  `json:"is_refund,omitempty"`
 	CreatedAt              string                 `json:"created_at,omitempty"`
+	ActionTakenBy          uint                   `json:"action_taken_by,omitempty"`
+}
+
+// HistoryAction is the kind of a history entry: the CRM's models.CustomerHistoryAction, sent as
+// its number. The CRM only appends new actions, so these numbers never change.
+type HistoryAction int8
+
+const (
+	HistoryNote                   HistoryAction = 0  // Not
+	HistoryCalled                 HistoryAction = 1  // Arandı
+	HistoryMessageSent            HistoryAction = 2  // Mesaj gönderildi
+	HistoryTransferred            HistoryAction = 3  // Başka temsilciye aktarıldı
+	HistorySystemNote             HistoryAction = 4  // Sistem notu
+	HistorySurveyLink             HistoryAction = 5  // Anket linki gönderildi
+	HistoryPasswordReminder       HistoryAction = 6  // Şifre hatırlatma
+	HistoryActivationResult       HistoryAction = 7  // Aktivasyon süreci sonucu
+	HistoryGroupDelete            HistoryAction = 8  // Toplu silme
+	HistorySpecialDetailNote      HistoryAction = 9  // Özel detay notu
+	HistoryAutoAssignedOutOfShift HistoryAction = 10 // Mesai dışı otomatik atandı
+	HistoryProfileChanged         HistoryAction = 11 // Profil güncellendi
+	HistoryProfileDeleted         HistoryAction = 12 // Profil silindi
+	HistoryEntryUpdated           HistoryAction = 13 // Not güncellendi
+	HistoryEntryDeleted           HistoryAction = 14 // Not silindi
+	HistoryTransactionCreated     HistoryAction = 15 // Satış işlemi oluşturuldu
+	HistoryTransactionUpdated     HistoryAction = 16 // Satış işlemi güncellendi
+	HistoryTransactionDeleted     HistoryAction = 17 // Satış işlemi silindi
+	HistoryTagAdded               HistoryAction = 18 // Etiket eklendi
+	HistoryTagRemoved             HistoryAction = 19 // Etiket kaldırıldı
+	HistoryCampaign               HistoryAction = 20 // Kampanya ataması
+	HistoryImpersonated           HistoryAction = 21 // Müşteri hesabına giriş yapıldı
+	HistoryRegisteredAsCustomer   HistoryAction = 22 // Üye oldu
+	HistoryRemotePasswordSet      HistoryAction = 23 // Kaynak sistem şifresi değiştirildi
+)
+
+// HistoryPayload is one entry in a customer's CRM history.
+type HistoryPayload struct {
+	CustomerID    string        `json:"customer_id"` // the customer's id_in_project
+	Action        HistoryAction `json:"action"`
+	Note          string        `json:"note"`
+	CreatedAt     string        `json:"created_at,omitempty"`
+	ActionTakenBy uint          `json:"action_taken_by,omitempty"` // as in TransactionPayload
 }
 
 type TicketPayload struct {
